@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2322c55e'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2306200f'%3EE%3C/text%3E%3C/svg%3E">
+<title>Edit Premium APK — HTML standalone</title>
+<style>
+:root{
+  --bg:#0b1110; --panel:#121a17; --panel2:#18231e; --line:#26362e;
+  --text:#e8f2ec; --muted:#9db4a7; --accent:#22c55e; --accent2:#16a34a;
+  --accent-ink:#06200f; --danger:#f87171; --warn:#fbbf24; --code:#0a0f0d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input:not([type=checkbox]){min-height:40px}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+
+/* ---------- topo / download ---------- */
+.hero{background:linear-gradient(135deg,#0e2417,#12291b 55%,#0d1a13);
+  border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,32px);letter-spacing:-.02em}
+.hero h1 .tag{color:var(--accent)}
+.hero p{margin:0 0 14px;color:var(--muted);max-width:62ch;line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:9px 16px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:42px}
+.btn:hover{border-color:var(--accent2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{background:#2bd968}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.free-badge{font-size:13px;color:var(--muted)}
+.free-badge b{color:var(--accent)}
+
+/* ---------- navegação ---------- */
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;
+  position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:20}
+nav.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-weight:600;color:var(--muted);min-height:40px}
+nav.tabs button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+section.view{display:none}
+section.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:19px}
+.card h3{margin:18px 0 8px;font-size:16px}
+.card p{color:var(--muted);line-height:1.55;margin:6px 0}
+.grid{display:grid;gap:14px}
+@media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+label.field{display:block;margin-bottom:14px;font-weight:600;font-size:14px}
+label.field span{display:block;margin-bottom:6px}
+label.field small{display:block;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.4}
+input[type=text],input[type=url],input[type=number],select,textarea{
+  width:100%;background:var(--code);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px}
+input[type=color]{width:64px;height:42px;padding:2px;background:var(--code);
+  border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.spacer{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--panel2);min-height:44px}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent);flex:none}
+.check small{display:block;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.4}
+.check.done{border-color:var(--accent2)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre.cmd{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;
+  line-height:1.55;margin:8px 0;white-space:pre-wrap;word-break:break-all}
+.cmdbox{margin-bottom:16px}
+.cmdbox .cmdhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cmdbox .cmdhead b{font-size:15px}
+.cmdbox p{margin:2px 0 0;font-size:14px}
+
+/* ---------- projetos ---------- */
+.proj-grid{display:grid;gap:12px}
+@media(min-width:700px){.proj-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.proj{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.proj.current{border-color:var(--accent)}
+.proj .phead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.appicon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:800;color:#fff;flex:none;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.proj h3{margin:0;font-size:16px;word-break:break-word}
+.proj .meta{color:var(--muted);font-size:13px;line-height:1.6;word-break:break-all}
+.proj .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.template{border:1px solid var(--line);background:var(--panel2);border-radius:var(--radius);
+  padding:16px;text-align:left;width:100%}
+.template:hover{border-color:var(--accent2)}
+.template b{display:block;font-size:16px;margin-bottom:4px}
+.template span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+
+/* ---------- IDE ---------- */
+.ide{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--code)}
+@media(min-width:820px){.ide{grid-template-columns:230px 1fr}}
+.tree{background:var(--panel);border-bottom:1px solid var(--line);padding:10px}
+@media(min-width:820px){.tree{border-bottom:none;border-right:1px solid var(--line)}}
+.tree h3{margin:2px 4px 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tree ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:820px){.tree ul{flex-direction:column;flex-wrap:nowrap}}
+.tree li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;
+  padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;min-height:38px;
+  display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tree li button.active{background:var(--panel2);border-color:var(--accent2)}
+.tree li button .sz{color:var(--muted);font-size:11.5px}
+.tree .tree-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.editor-col{display:flex;flex-direction:column;min-width:0}
+.filetabs{display:flex;gap:4px;overflow-x:auto;background:var(--panel);padding:6px 8px 0;border-bottom:1px solid var(--line)}
+.filetabs button{background:var(--code);border:1px solid var(--line);border-bottom:none;
+  border-radius:8px 8px 0 0;padding:7px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:13px;color:var(--muted);white-space:nowrap;min-height:36px;display:inline-flex;gap:8px;align-items:center}
+.filetabs button.active{color:var(--text);border-color:var(--accent2)}
+.filetabs .x{color:var(--muted);font-weight:700;padding:0 2px}
+.findbar{display:none;gap:8px;flex-wrap:wrap;padding:10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.findbar.open{display:flex}
+.findbar input{flex:1 1 140px;width:auto}
+.editor-wrap{display:flex;flex:1;min-height:420px}
+.gutter{background:var(--panel);color:#5f7a6a;text-align:right;padding:12px 8px 12px 12px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;
+  overflow:hidden;user-select:none;min-width:48px;white-space:pre}
+textarea#code{flex:1;border:none;border-radius:0;resize:none;min-height:420px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;
+  padding:12px;tab-size:2;white-space:pre;overflow:auto}
+textarea#code:focus{outline:none}
+.ide-status{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);
+  border-top:1px solid var(--line);padding:8px 12px;font-size:13px;color:var(--muted)}
+.ide-status .saved{color:var(--accent)}
+
+/* ---------- prévia ---------- */
+.phone{width:min(390px,100%);margin:0 auto;border:10px solid #1c2621;border-radius:38px;
+  overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.phone iframe{width:100%;height:640px;border:none;display:block;background:#fff}
+.phone.landscape{width:min(720px,100%)}
+.phone.landscape iframe{height:400px}
+.splashbar{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;font-weight:700}
+.splashbar .appicon{width:34px;height:34px;border-radius:9px;font-size:17px}
+
+/* ---------- diversos ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#0e2417;border:1px solid var(--accent2);color:var(--text);padding:12px 18px;border-radius:12px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.alert{border:1px solid var(--warn);background:rgba(251,191,36,.08);border-radius:10px;padding:12px 14px;margin:10px 0;line-height:1.55}
+.alert.ok{border-color:var(--accent2);background:rgba(34,197,94,.08)}
+.alert.err{border-color:var(--danger);background:rgba(248,113,113,.08)}
+ul.steps{line-height:1.65;color:var(--muted);padding-left:22px}
+ul.steps b{color:var(--text)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;background:var(--panel2)}
+details summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+details p,details li{color:var(--muted);line-height:1.6}
+.filelist{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;
+  color:var(--muted);word-break:break-all}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;line-height:1.6}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Edit Premium <span class="tag">APK</span></h1>
+    <p>Crie apps Android a partir de HTML, CSS e JavaScript: edite numa IDE completa,
+       veja a prévia, conecte com o Termux e exporte o projeto pronto para compilar.
+       Este aplicativo inteiro é <b>um único arquivo HTML</b> — baixe, guarde no celular
+       e use offline, sem instalar nada.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="btn-download-html" type="button">⬇ Baixar este app (.html)</button>
+      <span class="free-badge"><b>100% grátis</b> · sem mensalidade · sem IA · funciona offline</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Seções do aplicativo">
+    <button type="button" data-view="projetos" class="active">Projetos</button>
+    <button type="button" data-view="configurar">Configurar</button>
+    <button type="button" data-view="ide">IDE</button>
+    <button type="button" data-view="previa">Prévia</button>
+    <button type="button" data-view="termux">Termux</button>
+    <button type="button" data-view="exportar">Exportar</button>
+    <button type="button" data-view="ajuda">Ajuda</button>
+  </nav>
+
+  <!-- ================= PROJETOS ================= -->
+  <section class="view active" id="view-projetos">
+    <div class="card">
+      <h2>Meus projetos</h2>
+      <p>Os projetos ficam salvos neste aparelho (navegador) e continuam aqui quando você reabrir o arquivo.</p>
+      <div class="proj-grid" id="proj-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Criar novo projeto</h2>
+      <p>Comece de um modelo pronto e edite tudo depois na IDE.</p>
+      <div class="grid three">
+        <button class="template" type="button" data-template="blank"><b>📄 Em branco</b>
+          <span>HTML, CSS e JS mínimos para começar do zero.</span></button>
+        <button class="template" type="button" data-template="landing"><b>🚀 Página inicial</b>
+          <span>Tela de apresentação com botão e contador de toques.</span></button>
+        <button class="template" type="button" data-template="tarefas"><b>✅ Lista de tarefas</b>
+          <span>Adicionar, concluir e apagar tarefas, salvas no aparelho.</span></button>
+      </div>
+      <h3>Ou comece de outra forma</h3>
+      <div class="grid two">
+        <div>
+          <label class="field"><span>Importar arquivo .html</span>
+            <input type="file" id="import-html-file" accept=".html,.htm,text/html">
+            <small>O arquivo vira o <code>index.html</code> de um projeto novo.</small></label>
+        </div>
+        <div>
+          <label class="field"><span>Site por URL</span>
+            <input type="url" id="import-url" placeholder="https://exemplo.com">
+            <small>Gera um app que abre o site em tela cheia (precisa de internet no aparelho).</small></label>
+          <button class="btn" type="button" id="btn-import-url">Criar app do site</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFIGURAR ================= -->
+  <section class="view" id="view-configurar">
+    <div class="card">
+      <h2>Configurar o app</h2>
+      <p>Projeto atual: <b id="cfg-proj-name">—</b>. As alterações salvam automaticamente.</p>
+      <div class="grid two">
+        <div>
+          <label class="field"><span>Nome do app</span>
+            <input type="text" id="cfg-name" maxlength="50" placeholder="Meu App"></label>
+          <label class="field"><span>Pacote (applicationId)</span>
+            <input type="text" id="cfg-pkg" placeholder="com.exemplo.meuapp" autocapitalize="none" spellcheck="false">
+            <small>Letras minúsculas, números e pontos. Ex.: <code>com.marcio.meuapp</code></small></label>
+          <div class="row">
+            <label class="field" style="flex:1"><span>Versão (nome)</span>
+              <input type="text" id="cfg-vname" placeholder="1.0"></label>
+            <label class="field" style="flex:1"><span>Versão (código)</span>
+              <input type="number" id="cfg-vcode" min="1" step="1"></label>
+          </div>
+          <label class="field"><span>Orientação da tela</span>
+            <select id="cfg-orientation">
+              <option value="portrait">Retrato (em pé)</option>
+              <option value="landscape">Paisagem (deitado)</option>
+              <option value="unspecified">Livre (gira com o aparelho)</option>
+            </select></label>
+        </div>
+        <div>
+          <div class="row" style="align-items:flex-start">
+            <div>
+              <span style="font-weight:600;font-size:14px;display:block;margin-bottom:6px">Ícone do app</span>
+              <div class="appicon" id="cfg-icon-preview" style="width:72px;height:72px;font-size:36px;border-radius:18px">E</div>
+            </div>
+            <div style="flex:1;min-width:180px">
+              <label class="field"><span>Letra ou emoji do ícone</span>
+                <input type="text" id="cfg-icon-letter" maxlength="2"></label>
+              <label class="field"><span>Cor do ícone</span>
+                <input type="color" id="cfg-icon-color"></label>
+            </div>
+          </div>
+          <label class="field"><span>Cor da barra superior / tela inicial</span>
+            <input type="color" id="cfg-splash"></label>
+          <p>Veja o resultado na aba <b>Prévia</b>. O ícone gerado no projeto Android usa esta letra e cor.</p>
+        </div>
+      </div>
+      <h3>Permissões do Android</h3>
+      <p>Marque só o que o app realmente usa — permissão a mais pode travar a publicação.</p>
+      <div id="cfg-permissions"></div>
+      <div id="cfg-alert"></div>
+    </div>
+  </section>
+
+  <!-- ================= IDE ================= -->
+  <section class="view" id="view-ide">
+    <div class="card" style="padding:14px">
+      <div class="row" style="margin-bottom:12px">
+        <h2 style="margin:0">IDE</h2>
+        <span class="mono" id="ide-proj-name" style="color:var(--muted)"></span>
+        <span class="spacer"></span>
+        <button class="btn small" type="button" id="btn-find">🔎 Buscar / substituir</button>
+        <button class="btn small" type="button" id="btn-ide-preview">▶ Prévia</button>
+      </div>
+      <div class="ide">
+        <aside class="tree">
+          <h3>Arquivos</h3>
+          <ul id="file-tree"></ul>
+          <div class="tree-actions">
+            <button class="btn small" type="button" id="btn-new-file">+ Novo</button>
+            <button class="btn small danger" type="button" id="btn-del-file">Excluir</button>
+            <button class="btn small" type="button" id="btn-restore-file">Restaurar</button>
+          </div>
+          <p style="font-size:13px">Estes arquivos vão para <code>assets/www/</code> dentro do projeto Android.</p>
+        </aside>
+        <div class="editor-col">
+          <div class="filetabs" id="file-tabs"></div>
+          <div class="findbar" id="findbar">
+            <input type="text" id="find-text" placeholder="Buscar no arquivo…">
+            <input type="text" id="replace-text" placeholder="Substituir por…">
+            <button class="btn small" type="button" id="btn-find-next">Próximo</button>
+            <button class="btn small" type="button" id="btn-replace-one">Substituir</button>
+            <button class="btn small" type="button" id="btn-replace-all">Substituir tudo</button>
+            <span id="find-count" style="color:var(--muted);font-size:13px"></span>
+          </div>
+          <div class="editor-wrap">
+            <div class="gutter" id="gutter">1</div>
+            <textarea id="code" spellcheck="false" autocapitalize="none" autocomplete="off"
+              aria-label="Editor de código"></textarea>
+          </div>
+          <div class="ide-status">
+            <span class="saved" id="save-state">✓ Salvo</span>
+            <span id="cursor-pos">Linha 1, coluna 1</span>
+            <span id="file-info"></span>
+            <span class="spacer"></span>
+            <span>Tab = 2 espaços · salva sozinho</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRÉVIA ================= -->
+  <section class="view" id="view-previa">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">Prévia no celular</h2>
+        <span class="spacer"></span>
+        <button class="btn small" type="button" id="btn-preview-reload">↻ Recarregar</button>
+        <button class="btn small" type="button" id="btn-preview-rotate">⟳ Girar</button>
+        <button class="btn small" type="button" id="btn-preview-open">Abrir em nova aba</button>
+      </div>
+      <p>É assim que o <code>index.html</code> (com <code>style.css</code> e <code>script.js</code>) aparece dentro do app.</p>
+      <div class="phone" id="phone">
+        <div class="splashbar" id="splashbar">
+          <div class="appicon" id="splash-icon">E</div>
+          <span id="splash-name">Meu App</span>
+        </div>
+        <iframe id="preview-frame" title="Prévia do aplicativo" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TERMUX ================= -->
+  <section class="view" id="view-termux">
+    <div class="card">
+      <h2>Conectar com o Termux</h2>
+      <p>O navegador não executa comandos dentro do Termux, então o fluxo é:
+         <b>exportar o projeto → abrir no Termux → compilar → importar de volta</b> se editar lá.
+         Os comandos abaixo já vêm prontos com o nome do seu projeto.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="btn-open-termux">📱 Abrir o Termux</button>
+        <a class="btn" href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">Instalar o Termux (F-Droid)</a>
+      </div>
+      <div id="termux-fallback"></div>
+      <h3>Checklist de preparação (uma vez só)</h3>
+      <div id="termux-checklist"></div>
+    </div>
+
+    <div class="card">
+      <h2>Comandos rápidos</h2>
+      <p>Toque em <b>Copiar</b>, cole no Termux e aperte Enter. Projeto atual: <b id="termux-proj-name">—</b></p>
+      <div id="termux-commands"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sincronizar de volta</h2>
+      <p>Editou ou compilou no Termux? Recompacte lá (comando “Recompactar” acima), traga o ZIP
+         para o celular e importe aqui: os arquivos e a configuração do projeto atual são atualizados.</p>
+      <label class="field"><span>ZIP vindo do Termux</span>
+        <input type="file" id="import-termux-zip" accept=".zip,application/zip"></label>
+      <div id="termux-import-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Analisar erro do Termux</h2>
+      <p>Colou o log e deu erro? Cole o texto aqui que eu aponto a causa provável e a correção.</p>
+      <label class="field"><span>Log de erro</span>
+        <textarea id="log-input" rows="7" placeholder="Cole aqui a saída do Termux…" spellcheck="false"></textarea></label>
+      <button class="btn primary" type="button" id="btn-analyze-log">Analisar log</button>
+      <div id="log-result" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXPORTAR ================= -->
+  <section class="view" id="view-exportar">
+    <div class="card">
+      <h2>Baixar este aplicativo (.html)</h2>
+      <p>Um único arquivo com tudo dentro: projetos, IDE, prévia, Termux e exportação.
+         Funciona offline depois de baixar — é só abrir no navegador do celular ou do computador.</p>
+      <button class="btn primary" type="button" id="btn-download-html-2">⬇ Baixar edit-premium-apk.html</button>
+    </div>
+
+    <div class="card">
+      <h2>Exportar projeto Android (ZIP)</h2>
+      <p>Projeto completo para compilar no Termux ou no Android Studio, já com
+         <code>build-termux.sh</code> e <code>README-TERMUX.md</code> dentro.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="btn-export-zip">⬇ Baixar ZIP do projeto</button>
+        <button class="btn" type="button" id="btn-export-json">Baixar backup (.json)</button>
+      </div>
+      <h3>O que vai dentro do ZIP</h3>
+      <div class="filelist" id="zip-contents"></div>
+    </div>
+
+    <div class="card">
+      <h2>Importar projeto</h2>
+      <div class="grid two">
+        <div>
+          <label class="field"><span>ZIP de projeto Android (vira projeto novo)</span>
+            <input type="file" id="import-zip" accept=".zip,application/zip"></label>
+        </div>
+        <div>
+          <label class="field"><span>Backup .json deste app</span>
+            <input type="file" id="import-json" accept=".json,application/json"></label>
+        </div>
+      </div>
+      <div id="import-result"></div>
+    </div>
+  </section>
+
+  <!-- ================= AJUDA ================= -->
+  <section class="view" id="view-ajuda">
+    <div class="card">
+      <h2>Como usar, do zero ao APK</h2>
+      <ul class="steps">
+        <li><b>1. Projetos</b> — crie a partir de um modelo, de um arquivo .html ou de um site.</li>
+        <li><b>2. Configurar</b> — nome, pacote, versão, ícone, orientação e permissões do app.</li>
+        <li><b>3. IDE</b> — edite <code>index.html</code>, <code>style.css</code> e <code>script.js</code> (e crie outros arquivos se quiser). Tudo salva sozinho.</li>
+        <li><b>4. Prévia</b> — confira como fica no celular, em pé ou deitado.</li>
+        <li><b>5. Exportar</b> — baixe o ZIP do projeto Android.</li>
+        <li><b>6. Termux</b> — siga o checklist, copie os comandos e rode <code>bash build-termux.sh</code> para gerar e instalar o APK no próprio celular.</li>
+      </ul>
+      <div class="alert">O navegador não compila nem assina o APK final — isso acontece no Termux
+        (ou no Android Studio) com o projeto exportado. É o mesmo caminho dos conversores
+        HTML→APK, só que aqui é <b>grátis, sem mensalidade e sem IA</b>.</div>
+    </div>
+    <div class="card">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Preciso de internet para usar?</summary>
+        <p>Não. Depois de baixar o arquivo .html, o app inteiro funciona offline.
+           Só o app gerado a partir de um site (URL) precisa de internet no aparelho para abrir o site.</p></details>
+      <details><summary>Onde ficam meus projetos?</summary>
+        <p>Salvos no navegador deste aparelho. Se trocar de celular ou limpar os dados do navegador,
+           eles somem — por isso baixe de vez em quando o <b>backup .json</b> ou o <b>ZIP</b> na aba Exportar.</p></details>
+      <details><summary>O botão “Abrir o Termux” não abriu nada. E agora?</summary>
+        <p>Confira se o Termux está instalado (versão do F-Droid, não a antiga da Play Store).
+           Se mesmo assim não abrir, abra o Termux manualmente pela tela inicial — o restante do fluxo é igual.</p></details>
+      <details><summary>Deu erro ao compilar no Termux</summary>
+        <p>Copie a saída do Termux e cole em <b>Termux → Analisar erro</b>. As causas mais comuns
+           (SDK não encontrado, Java ausente, permissão negada) têm correção passo a passo lá.</p></details>
+      <details><summary>Posso publicar o APK gerado?</summary>
+        <p>O script gera um APK de depuração (debug), ótimo para instalar e testar.
+           Para publicar numa loja é preciso gerar a versão release assinada com sua chave —
+           o <code>README-TERMUX.md</code> dentro do ZIP explica o caminho.</p></details>
+    </div>
+  </section>
+
+  <footer>Edit Premium APK — gratuito, sem mensalidade, sem IA.<br>
+    Um único arquivo HTML: baixe, abra offline e crie seus apps.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ============================================================
+   Edit Premium APK — aplicativo standalone em um único HTML.
+   Sem servidor, sem CDN, sem IA. Projetos em localStorage.
+   ============================================================ */
+var $ = function (id) { return document.getElementById(id); };
+var LS_PROJECTS = "editPremiumApk.projects.v1";
+var LS_CURRENT  = "editPremiumApk.current.v1";
+var LS_CHECK    = "editPremiumApk.termuxChecklist.v1";
+
+var PERMISSIONS = [
+  { id: "android.permission.INTERNET", label: "Internet", desc: "Abrir sites e buscar dados online." },
+  { id: "android.permission.ACCESS_NETWORK_STATE", label: "Estado da rede", desc: "Saber se o aparelho está online." },
+  { id: "android.permission.CAMERA", label: "Câmera", desc: "Usar a câmera dentro do app." },
+  { id: "android.permission.RECORD_AUDIO", label: "Microfone", desc: "Gravar áudio dentro do app." },
+  { id: "android.permission.ACCESS_FINE_LOCATION", label: "Localização precisa", desc: "GPS do aparelho." },
+  { id: "android.permission.VIBRATE", label: "Vibração", desc: "Vibrar o aparelho." },
+  { id: "android.permission.POST_NOTIFICATIONS", label: "Notificações", desc: "Mostrar notificações (Android 13+)." },
+  { id: "android.permission.WAKE_LOCK", label: "Manter tela acordada", desc: "Impede a tela de apagar com o app aberto." }
+];
+
+var CHECKLIST = [
+  { id: "install", label: "Termux instalado pela versão do F-Droid",
+    desc: "A versão antiga da Play Store está abandonada e quebra os pacotes. Use a do F-Droid." },
+  { id: "storage", label: "Acesso ao armazenamento liberado",
+    desc: "Rode termux-setup-storage no Termux e aceite a permissão — é assim que ele enxerga a pasta Download." },
+  { id: "update", label: "Pacotes atualizados",
+    desc: "Rode pkg update && pkg upgrade -y uma primeira vez." },
+  { id: "java", label: "Java 17 instalado",
+    desc: "pkg install openjdk-17 — o Gradle precisa dele para compilar." },
+  { id: "tools", label: "Ferramentas de edição e ZIP instaladas",
+    desc: "pkg install unzip zip micro nano — para descompactar, editar e recompactar." },
+  { id: "external", label: "allow-external-apps ativado (opcional)",
+    desc: "Em ~/.termux/termux.properties, descomente allow-external-apps = true para outros apps chamarem o Termux." }
+];
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function uid() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function slugify(name) {
+  var s = String(name || "meu-app").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return s || "meu-app";
+}
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function copyText(text, okMsg) {
+  function done() { toast(okMsg || "Copiado!"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  } else fallback();
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { toast("Não consegui copiar — selecione o texto manualmente."); }
+    ta.remove();
+  }
+}
+
+/* ---------------- modelos de projeto ---------------- */
+function templateFiles(kind) {
+  var closeScript = "<" + "/script>";
+  if (kind === "landing") return {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Meu App</title>\n" +
+      "<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<main>\n  <h1>Olá! 👋</h1>\n" +
+      "  <p>Este é o seu aplicativo. Edite este texto na IDE do Edit Premium APK.</p>\n" +
+      "  <button id=\"btn\">Toque aqui</button>\n  <p id=\"contador\">Toques: 0</p>\n</main>\n" +
+      "<script src=\"script.js\">" + closeScript + "\n</body>\n</html>\n",
+    "style.css": "body{margin:0;font-family:system-ui,sans-serif;background:#0b1110;color:#e8f2ec;\n" +
+      "  display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}\n" +
+      "main{padding:24px}\nh1{font-size:40px;margin:0 0 8px}\np{color:#9db4a7;line-height:1.6}\n" +
+      "button{background:#22c55e;color:#06200f;border:none;border-radius:12px;\n" +
+      "  padding:14px 28px;font-size:17px;font-weight:700}\n",
+    "script.js": "let toques = 0;\ndocument.getElementById('btn').addEventListener('click', function () {\n" +
+      "  toques++;\n  document.getElementById('contador').textContent = 'Toques: ' + toques;\n});\n",
+    "README.md": "# Meu App\n\nEdite os arquivos na IDE e exporte o ZIP para compilar no Termux.\n"
+  };
+  if (kind === "tarefas") return {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Minhas Tarefas</title>\n" +
+      "<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<main>\n  <h1>Minhas tarefas</h1>\n" +
+      "  <form id=\"form\"><input id=\"nova\" placeholder=\"Nova tarefa…\" autocomplete=\"off\">\n" +
+      "  <button type=\"submit\">Adicionar</button></form>\n  <ul id=\"lista\"></ul>\n</main>\n" +
+      "<script src=\"script.js\">" + closeScript + "\n</body>\n</html>\n",
+    "style.css": "body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f5;color:#14201a}\n" +
+      "main{max-width:520px;margin:0 auto;padding:24px 16px}\nh1{font-size:28px}\n" +
+      "form{display:flex;gap:8px}input{flex:1;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:16px}\n" +
+      "button{background:#16a34a;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-weight:700}\n" +
+      "ul{list-style:none;padding:0}li{background:#fff;border:1px solid #e2e8e4;border-radius:10px;\n" +
+      "  padding:12px;margin-top:8px;display:flex;gap:10px;align-items:center}\n" +
+      "li.feita span{text-decoration:line-through;color:#8a9a90}li span{flex:1}\n" +
+      "li button{background:none;color:#dc2626;padding:4px 8px}\n",
+    "script.js": "let tarefas = JSON.parse(localStorage.getItem('tarefas') || '[]');\n" +
+      "const lista = document.getElementById('lista');\nfunction salvar(){\n" +
+      "  localStorage.setItem('tarefas', JSON.stringify(tarefas));\n}\nfunction desenhar(){\n" +
+      "  lista.innerHTML = '';\n  tarefas.forEach(function(t, i){\n" +
+      "    const li = document.createElement('li');\n    if (t.feita) li.className = 'feita';\n" +
+      "    const check = document.createElement('input');\n    check.type = 'checkbox'; check.checked = t.feita;\n" +
+      "    check.onchange = function(){ t.feita = check.checked; salvar(); desenhar(); };\n" +
+      "    const span = document.createElement('span'); span.textContent = t.texto;\n" +
+      "    const del = document.createElement('button'); del.textContent = '✕';\n" +
+      "    del.onclick = function(){ tarefas.splice(i, 1); salvar(); desenhar(); };\n" +
+      "    li.append(check, span, del); lista.appendChild(li);\n  });\n}\n" +
+      "document.getElementById('form').addEventListener('submit', function(e){\n  e.preventDefault();\n" +
+      "  const input = document.getElementById('nova');\n  const texto = input.value.trim();\n" +
+      "  if (!texto) return;\n  tarefas.push({ texto: texto, feita: false });\n" +
+      "  input.value = ''; salvar(); desenhar();\n});\ndesenhar();\n",
+    "README.md": "# Minhas Tarefas\n\nLista de tarefas salva no aparelho (localStorage).\n"
+  };
+  return {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Meu App</title>\n" +
+      "<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<h1>Meu App</h1>\n" +
+      "<p>Comece a editar aqui.</p>\n<script src=\"script.js\">" + closeScript + "\n</body>\n</html>\n",
+    "style.css": "body{font-family:system-ui,sans-serif;margin:24px;line-height:1.6}\n",
+    "script.js": "console.log('Meu App iniciado');\n",
+    "README.md": "# Meu App\n\nProjeto criado no Edit Premium APK.\n"
+  };
+}
+function urlProjectFiles(url) {
+  return {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Site</title>\n" +
+      "<style>html,body{margin:0;height:100%}iframe{border:none;width:100%;height:100%;display:block}</style>\n" +
+      "</head>\n<body>\n<iframe src=\"" + esc(url) + "\" allow=\"camera; microphone; geolocation; fullscreen\"></iframe>\n" +
+      "</body>\n</html>\n",
+    "style.css": "/* O site abre em tela cheia pelo index.html. */\n",
+    "script.js": "// App de site: " + url + "\n",
+    "README.md": "# App de site\n\nAbre " + url + " em tela cheia. Precisa de internet no aparelho.\n"
+  };
+}
+
+function newProject(name, files) {
+  var base = slugify(name).replace(/-/g, "");
+  return {
+    id: uid(), name: name, pkg: "com.exemplo." + (base || "meuapp"),
+    versionName: "1.0", versionCode: 1,
+    iconLetter: (name.trim()[0] || "E").toUpperCase(),
+    iconColor: "#16a34a", splash: "#14532d",
+    orientation: "portrait",
+    permissions: ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"],
+    files: files, openFiles: ["index.html"], activeFile: "index.html",
+    updatedAt: Date.now()
+  };
+}
+
+/* ---------------- estado ---------------- */
+var projects = [];
+var currentId = null;
+function loadState() {
+  try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || "[]"); }
+  catch (e) { projects = []; }
+  if (!Array.isArray(projects)) projects = [];
+  currentId = localStorage.getItem(LS_CURRENT);
+  if (!projects.length) {
+    var seed = newProject("Meu Primeiro App", templateFiles("landing"));
+    projects = [seed]; currentId = seed.id; saveState();
+  }
+  if (!projects.some(function (p) { return p.id === currentId; })) currentId = projects[0].id;
+}
+function saveState() {
+  try {
+    localStorage.setItem(LS_PROJECTS, JSON.stringify(projects));
+    localStorage.setItem(LS_CURRENT, currentId);
+  } catch (e) { toast("Espaço de salvamento cheio — exporte um backup."); }
+}
+function current() {
+  return projects.filter(function (p) { return p.id === currentId; })[0] || projects[0];
+}
+function touch() { var p = current(); if (p) p.updatedAt = Date.now(); saveState(); }
+
+/* ---------------- navegação ---------------- */
+function showView(name) {
+  document.querySelectorAll("nav.tabs button").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.view === name);
+  });
+  document.querySelectorAll("section.view").forEach(function (s) {
+    s.classList.toggle("active", s.id === "view-" + name);
+  });
+  if (name === "previa") renderPreview();
+  if (name === "termux") renderTermux();
+  if (name === "exportar") renderZipContents();
+  if (name === "ide") renderIde();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("tabs").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-view]");
+  if (b) showView(b.dataset.view);
+});
+
+/* ---------------- projetos ---------------- */
+function fmtDate(ts) {
+  try { return new Date(ts).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { return ""; }
+}
+function renderProjects() {
+  var grid = $("proj-grid");
+  if (!projects.length) {
+    grid.innerHTML = '<div class="empty">Nenhum projeto ainda. Crie o primeiro abaixo.</div>';
+    return;
+  }
+  grid.innerHTML = projects.map(function (p) {
+    var isCur = p.id === currentId;
+    return '<article class="proj' + (isCur ? " current" : "") + '">' +
+      '<div class="phead"><div class="appicon" style="background:' + esc(p.iconColor) + '">' +
+      esc(p.iconLetter || "E") + '</div><h3>' + esc(p.name) + "</h3></div>" +
+      '<div class="meta">' + esc(p.pkg) + "<br>Versão " + esc(p.versionName) + " (" + esc(p.versionCode) + ") · " +
+      Object.keys(p.files).length + " arquivos<br>Editado em " + fmtDate(p.updatedAt) +
+      (isCur ? '<br><b style="color:var(--accent)">● Projeto atual</b>' : "") + "</div>" +
+      '<div class="actions">' +
+      '<button class="btn small primary" type="button" data-act="open" data-id="' + p.id + '">Abrir na IDE</button>' +
+      '<button class="btn small" type="button" data-act="dup" data-id="' + p.id + '">Duplicar</button>' +
+      '<button class="btn small danger" type="button" data-act="del" data-id="' + p.id + '">Excluir</button>' +
+      "</div></article>";
+  }).join("");
+}
+$("proj-grid").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-act]"); if (!b) return;
+  var id = b.dataset.id;
+  var p = projects.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+  if (b.dataset.act === "open") {
+    currentId = id; saveState(); renderAll(); showView("ide");
+    toast("Projeto “" + p.name + "” aberto.");
+  } else if (b.dataset.act === "dup") {
+    var copy = JSON.parse(JSON.stringify(p));
+    copy.id = uid(); copy.name = p.name + " (cópia)"; copy.updatedAt = Date.now();
+    projects.unshift(copy); saveState(); renderProjects();
+    toast("Projeto duplicado.");
+  } else if (b.dataset.act === "del") {
+    if (projects.length === 1) { toast("Você precisa de pelo menos um projeto."); return; }
+    pageDialog({ message: "Excluir o projeto “" + p.name + "”? Isso não tem volta.",
+      okLabel: "Excluir" }).then(function (yes) {
+      if (!yes) return;
+      projects = projects.filter(function (x) { return x.id !== id; });
+      if (currentId === id) currentId = projects[0].id;
+      saveState(); renderAll(); toast("Projeto excluído.");
+    });
+  }
+});
+document.querySelectorAll("[data-template]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var kind = btn.dataset.template;
+    var names = { blank: "Novo App", landing: "Meu App", tarefas: "Minhas Tarefas" };
+    var p = newProject(names[kind] || "Novo App", templateFiles(kind));
+    projects.unshift(p); currentId = p.id; saveState(); renderAll();
+    showView("configurar"); toast("Projeto criado! Dê um nome a ele.");
+  });
+});
+$("import-html-file").addEventListener("change", function (e) {
+  var file = e.target.files[0]; if (!file) return;
+  file.text().then(function (text) {
+    var name = file.name.replace(/\.html?$/i, "").replace(/[-_]+/g, " ") || "App Importado";
+    var files = templateFiles("blank");
+    files["index.html"] = text;
+    var p = newProject(name, files);
+    projects.unshift(p); currentId = p.id; saveState(); renderAll();
+    showView("ide"); toast("HTML importado como projeto novo.");
+  }).catch(function () { toast("Não consegui ler esse arquivo."); });
+  e.target.value = "";
+});
+$("btn-import-url").addEventListener("click", function () {
+  var url = $("import-url").value.trim();
+  if (!/^https?:\/\/.+\..+/.test(url)) { toast("Digite uma URL válida, começando com https://"); return; }
+  var host = url.replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "");
+  var p = newProject(host, urlProjectFiles(url));
+  projects.unshift(p); currentId = p.id; saveState(); renderAll();
+  showView("previa"); toast("App do site criado.");
+});
+
+/* ---------------- configurar ---------------- */
+function renderPermissions() {
+  var p = current();
+  $("cfg-permissions").innerHTML = PERMISSIONS.map(function (perm) {
+    var on = p.permissions.indexOf(perm.id) >= 0;
+    return '<label class="check' + (on ? " done" : "") + '">' +
+      '<input type="checkbox" data-perm="' + perm.id + '"' + (on ? " checked" : "") + ">" +
+      "<span><b>" + esc(perm.label) + "</b><small>" + esc(perm.desc) +
+      " <span class=\"mono\">" + esc(perm.id) + "</span></small></span></label>";
+  }).join("");
+}
+$("cfg-permissions").addEventListener("change", function (e) {
+  var input = e.target.closest("input[data-perm]"); if (!input) return;
+  var p = current();
+  if (input.checked) { if (p.permissions.indexOf(input.dataset.perm) < 0) p.permissions.push(input.dataset.perm); }
+  else p.permissions = p.permissions.filter(function (x) { return x !== input.dataset.perm; });
+  input.closest(".check").classList.toggle("done", input.checked);
+  touch();
+});
+function validateConfig() {
+  var p = current(), problems = [];
+  if (!p.name.trim()) problems.push("o nome do app está vazio");
+  if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(p.pkg))
+    problems.push("o pacote precisa ser como <code>com.exemplo.meuapp</code> (minúsculas, com pelo menos um ponto)");
+  if (!(parseInt(p.versionCode, 10) >= 1)) problems.push("o código da versão precisa ser 1 ou maior");
+  $("cfg-alert").innerHTML = problems.length
+    ? '<div class="alert err">Antes de exportar, corrija: ' + problems.join("; ") + ".</div>"
+    : '<div class="alert ok">Configuração válida — pronta para exportar.</div>';
+  return problems.length === 0;
+}
+function renderConfig() {
+  var p = current(); if (!p) return;
+  $("cfg-proj-name").textContent = p.name;
+  $("cfg-name").value = p.name;
+  $("cfg-pkg").value = p.pkg;
+  $("cfg-vname").value = p.versionName;
+  $("cfg-vcode").value = p.versionCode;
+  $("cfg-orientation").value = p.orientation;
+  $("cfg-icon-letter").value = p.iconLetter;
+  $("cfg-icon-color").value = p.iconColor;
+  $("cfg-splash").value = p.splash;
+  var prev = $("cfg-icon-preview");
+  prev.textContent = p.iconLetter || "E";
+  prev.style.background = p.iconColor;
+  renderPermissions();
+  validateConfig();
+}
+[["cfg-name", "name"], ["cfg-pkg", "pkg"], ["cfg-vname", "versionName"],
+ ["cfg-icon-letter", "iconLetter"], ["cfg-icon-color", "iconColor"],
+ ["cfg-splash", "splash"], ["cfg-orientation", "orientation"]].forEach(function (pair) {
+  $(pair[0]).addEventListener("input", function (e) {
+    current()[pair[1]] = e.target.value; touch(); renderProjects();
+    var p = current();
+    $("cfg-proj-name").textContent = p.name;
+    var prev = $("cfg-icon-preview");
+    prev.textContent = p.iconLetter || "E"; prev.style.background = p.iconColor;
+    validateConfig();
+  });
+});
+$("cfg-vcode").addEventListener("input", function (e) {
+  current().versionCode = Math.max(1, parseInt(e.target.value, 10) || 1);
+  touch(); renderProjects(); validateConfig();
+});
+</script>
+<script>
+"use strict";
+/* ---------------- IDE ---------------- */
+var codeEl = $("code"), gutterEl = $("gutter");
+function fileSize(text) {
+  var b = new Blob([text]).size;
+  return b < 1024 ? b + " B" : (b / 1024).toFixed(1) + " KB";
+}
+function ensureActiveFile(p) {
+  var names = Object.keys(p.files);
+  if (!names.length) { p.files["index.html"] = templateFiles("blank")["index.html"]; names = ["index.html"]; }
+  if (!p.files[p.activeFile]) p.activeFile = names.indexOf("index.html") >= 0 ? "index.html" : names[0];
+  p.openFiles = (p.openFiles || []).filter(function (f) { return p.files[f]; });
+  if (p.openFiles.indexOf(p.activeFile) < 0) p.openFiles.push(p.activeFile);
+}
+function renderIde() {
+  var p = current(); if (!p) return;
+  ensureActiveFile(p);
+  $("ide-proj-name").textContent = "— " + p.name;
+  $("file-tree").innerHTML = Object.keys(p.files).sort().map(function (name) {
+    return '<li><button type="button" data-file="' + esc(name) + '"' +
+      (name === p.activeFile ? ' class="active"' : "") + "><span>" + esc(name) +
+      '</span><span class="sz">' + fileSize(p.files[name]) + "</span></button></li>";
+  }).join("");
+  $("file-tabs").innerHTML = p.openFiles.map(function (name) {
+    return '<button type="button" data-tab="' + esc(name) + '"' +
+      (name === p.activeFile ? ' class="active"' : "") + ">" + esc(name) +
+      '<span class="x" data-close="' + esc(name) + '" title="Fechar aba">✕</span></button>';
+  }).join("");
+  if (codeEl.value !== p.files[p.activeFile]) codeEl.value = p.files[p.activeFile];
+  updateGutter(); updateCursor();
+  $("file-info").textContent = p.activeFile + " · " + fileSize(p.files[p.activeFile]);
+  $("save-state").textContent = "✓ Salvo";
+}
+function openFile(name) {
+  var p = current(); if (!p.files[name]) return;
+  p.activeFile = name;
+  if (p.openFiles.indexOf(name) < 0) p.openFiles.push(name);
+  saveState(); renderIde(); codeEl.focus();
+}
+$("file-tree").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-file]");
+  if (b) openFile(b.dataset.file);
+});
+$("file-tabs").addEventListener("click", function (e) {
+  var p = current();
+  var close = e.target.closest("[data-close]");
+  if (close) {
+    var name = close.dataset.close;
+    p.openFiles = p.openFiles.filter(function (f) { return f !== name; });
+    if (p.activeFile === name && p.openFiles.length) p.activeFile = p.openFiles[p.openFiles.length - 1];
+    saveState(); renderIde(); return;
+  }
+  var b = e.target.closest("button[data-tab]");
+  if (b) openFile(b.dataset.tab);
+});
+function updateGutter() {
+  var lines = codeEl.value.split("\n").length;
+  var out = [];
+  for (var i = 1; i <= lines; i++) out.push(i);
+  gutterEl.textContent = out.join("\n");
+  gutterEl.scrollTop = codeEl.scrollTop;
+}
+function updateCursor() {
+  var pos = codeEl.selectionStart || 0;
+  var before = codeEl.value.slice(0, pos);
+  var line = before.split("\n").length;
+  var col = pos - before.lastIndexOf("\n");
+  $("cursor-pos").textContent = "Linha " + line + ", coluna " + col;
+}
+var saveTimer = null;
+codeEl.addEventListener("input", function () {
+  var p = current();
+  p.files[p.activeFile] = codeEl.value;
+  $("save-state").textContent = "● Editando…";
+  updateGutter(); updateCursor();
+  $("file-info").textContent = p.activeFile + " · " + fileSize(codeEl.value);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    touch(); $("save-state").textContent = "✓ Salvo";
+    renderIdeTreeOnly();
+  }, 450);
+});
+function renderIdeTreeOnly() {
+  var p = current();
+  $("file-tree").innerHTML = Object.keys(p.files).sort().map(function (name) {
+    return '<li><button type="button" data-file="' + esc(name) + '"' +
+      (name === p.activeFile ? ' class="active"' : "") + "><span>" + esc(name) +
+      '</span><span class="sz">' + fileSize(p.files[name]) + "</span></button></li>";
+  }).join("");
+}
+codeEl.addEventListener("scroll", function () { gutterEl.scrollTop = codeEl.scrollTop; });
+codeEl.addEventListener("keyup", updateCursor);
+codeEl.addEventListener("click", updateCursor);
+codeEl.addEventListener("keydown", function (e) {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    var s = codeEl.selectionStart, en = codeEl.selectionEnd;
+    codeEl.setRangeText("  ", s, en, "end");
+    codeEl.dispatchEvent(new Event("input"));
+  }
+});
+$("btn-new-file").addEventListener("click", function () {
+  pageDialog({ message: "Nome do novo arquivo (ex.: pagina2.html, dados.json):",
+    input: true, inputValue: "novo.html", okLabel: "Criar" }).then(function (name) {
+  if (!name) return;
+  name = name.trim().replace(/^\/+/, "");
+  if (!/^[\w.\-\/]+$/.test(name)) { toast("Nome inválido — use letras, números, ponto, hífen e barra."); return; }
+  var p = current();
+  if (p.files[name]) { toast("Já existe um arquivo com esse nome."); openFile(name); return; }
+  p.files[name] = name.endsWith(".html")
+    ? "<!doctype html>\n<html lang=\"pt-BR\">\n<head><meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Nova página</title></head>\n" +
+      "<body>\n<h1>Nova página</h1>\n</body>\n</html>\n"
+    : "";
+  touch(); openFile(name); toast("Arquivo " + name + " criado.");
+  });
+});
+$("btn-del-file").addEventListener("click", function () {
+  var p = current();
+  if (Object.keys(p.files).length === 1) { toast("O projeto precisa de pelo menos um arquivo."); return; }
+  var msg = p.activeFile === "index.html"
+    ? "Excluir o index.html? Sem ele o app abre em branco."
+    : "Excluir " + p.activeFile + "?";
+  pageDialog({ message: msg, okLabel: "Excluir" }).then(function (yes) {
+    if (!yes) return;
+    delete p.files[p.activeFile];
+    p.openFiles = p.openFiles.filter(function (f) { return p.files[f]; });
+    p.activeFile = p.openFiles[0] || Object.keys(p.files)[0];
+    touch(); renderIde(); toast("Arquivo excluído.");
+  });
+});
+$("btn-restore-file").addEventListener("click", function () {
+  var p = current();
+  var base = templateFiles("blank")[p.activeFile];
+  if (base == null) { toast("Este arquivo não tem versão padrão para restaurar."); return; }
+  pageDialog({ message: "Restaurar " + p.activeFile +
+    " para o conteúdo padrão? Suas edições nele serão perdidas.",
+    okLabel: "Restaurar" }).then(function (yes) {
+    if (!yes) return;
+    p.files[p.activeFile] = base;
+    touch(); renderIde(); toast("Arquivo restaurado.");
+  });
+});
+$("btn-ide-preview").addEventListener("click", function () { showView("previa"); });
+
+/* buscar / substituir */
+$("btn-find").addEventListener("click", function () {
+  var bar = $("findbar");
+  bar.classList.toggle("open");
+  if (bar.classList.contains("open")) $("find-text").focus();
+});
+function findOccurrences() {
+  var q = $("find-text").value;
+  if (!q) { $("find-count").textContent = ""; return []; }
+  var out = [], idx = 0, text = codeEl.value;
+  while (true) {
+    var found = text.indexOf(q, idx);
+    if (found < 0) break;
+    out.push(found); idx = found + Math.max(1, q.length);
+  }
+  $("find-count").textContent = out.length
+    ? out.length + (out.length === 1 ? " ocorrência" : " ocorrências")
+    : "Nada encontrado";
+  return out;
+}
+$("find-text").addEventListener("input", findOccurrences);
+$("btn-find-next").addEventListener("click", function () {
+  var q = $("find-text").value; if (!q) return;
+  var from = (codeEl.selectionEnd || 0);
+  var idx = codeEl.value.indexOf(q, from);
+  if (idx < 0) idx = codeEl.value.indexOf(q, 0);
+  if (idx < 0) { toast("Nada encontrado."); return; }
+  codeEl.focus(); codeEl.setSelectionRange(idx, idx + q.length); updateCursor();
+  findOccurrences();
+});
+$("btn-replace-one").addEventListener("click", function () {
+  var q = $("find-text").value; if (!q) return;
+  var sel = codeEl.value.slice(codeEl.selectionStart, codeEl.selectionEnd);
+  if (sel !== q) { $("btn-find-next").click(); return; }
+  codeEl.setRangeText($("replace-text").value, codeEl.selectionStart, codeEl.selectionEnd, "end");
+  codeEl.dispatchEvent(new Event("input")); findOccurrences();
+  toast("Substituído.");
+});
+$("btn-replace-all").addEventListener("click", function () {
+  var q = $("find-text").value; if (!q) return;
+  var parts = codeEl.value.split(q);
+  if (parts.length === 1) { toast("Nada encontrado."); return; }
+  codeEl.value = parts.join($("replace-text").value);
+  codeEl.dispatchEvent(new Event("input")); findOccurrences();
+  toast((parts.length - 1) + " substituição(ões) feita(s).");
+});
+
+/* ---------------- prévia ---------------- */
+function buildPreviewHtml(p) {
+  var html = p.files["index.html"] || "<h1>Sem index.html</h1>";
+  var closeScript = "<" + "/script>";
+  if (p.files["style.css"]) {
+    var styleTag = "<style>\n" + p.files["style.css"] + "\n</style>";
+    if (/<link[^>]*style\.css[^>]*>/i.test(html)) html = html.replace(/<link[^>]*style\.css[^>]*>/i, styleTag);
+    else if (html.indexOf("</head>") >= 0) html = html.replace("</head>", styleTag + "\n</head>");
+    else html = styleTag + html;
+  }
+  if (p.files["script.js"]) {
+    var scriptTag = "<script>\n" + p.files["script.js"] + "\n" + closeScript;
+    var re = /<script[^>]*src=["']script\.js["'][^>]*>\s*<\/script>/i;
+    if (re.test(html)) html = html.replace(re, scriptTag);
+    else if (html.indexOf("</body>") >= 0) html = html.replace("</body>", scriptTag + "\n</body>");
+    else html += scriptTag;
+  }
+  return html;
+}
+function renderPreview() {
+  var p = current(); if (!p) return;
+  $("splashbar").style.background = p.splash;
+  var icon = $("splash-icon");
+  icon.textContent = p.iconLetter || "E"; icon.style.background = p.iconColor;
+  $("splash-name").textContent = p.name;
+  $("phone").classList.toggle("landscape", p.orientation === "landscape");
+  $("preview-frame").srcdoc = buildPreviewHtml(p);
+}
+$("btn-preview-reload").addEventListener("click", function () { renderPreview(); toast("Prévia recarregada."); });
+$("btn-preview-rotate").addEventListener("click", function () {
+  $("phone").classList.toggle("landscape");
+});
+$("btn-preview-open").addEventListener("click", function () {
+  var blob = new Blob([buildPreviewHtml(current())], { type: "text/html" });
+  window.open(URL.createObjectURL(blob), "_blank");
+});
+</script>
+<script>
+"use strict";
+/* ---------------- ZIP (escrita e leitura, sem bibliotecas) ---------------- */
+var CRC_TABLE = (function () {
+  var table = new Int32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    table[n] = c;
+  }
+  return table;
+})();
+function crc32(bytes) {
+  var crc = -1;
+  for (var i = 0; i < bytes.length; i++)
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+  return (crc ^ -1) >>> 0;
+}
+function makeZip(entries) {
+  /* entries: [{name, data:Uint8Array}] — método "stored" (sem compressão),
+     válido em qualquer descompactador, inclusive o unzip do Termux. */
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  var now = new Date();
+  var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2)) & 0xFFFF;
+  var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+  entries.forEach(function (entry) {
+    var nameBytes = enc.encode(entry.name);
+    var crc = crc32(entry.data);
+    var local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true);            /* UTF-8 */
+    local.setUint16(8, 0, true);                 /* stored */
+    local.setUint16(10, dosTime, true);
+    local.setUint16(12, dosDate, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, entry.data.length, true);
+    local.setUint32(22, entry.data.length, true);
+    local.setUint16(26, nameBytes.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, entry.data);
+
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, dosTime, true);
+    cen.setUint16(14, dosDate, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, entry.data.length, true);
+    cen.setUint32(24, entry.data.length, true);
+    cen.setUint16(28, nameBytes.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + entry.data.length;
+  });
+  var centralSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true);
+  end.setUint16(10, entries.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+    { type: "application/zip" });
+}
+function readZip(arrayBuffer) {
+  var bytes = new Uint8Array(arrayBuffer);
+  var view = new DataView(arrayBuffer);
+  var eocd = -1;
+  for (var i = bytes.length - 22; i >= 0 && i >= bytes.length - 22 - 65536; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) return Promise.reject(new Error("Arquivo ZIP inválido."));
+  var count = view.getUint16(eocd + 10, true);
+  var pos = view.getUint32(eocd + 16, true);
+  var dec = new TextDecoder();
+  var items = [];
+  for (var n = 0; n < count; n++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) break;
+    var method = view.getUint16(pos + 10, true);
+    var compSize = view.getUint32(pos + 20, true);
+    var nameLen = view.getUint16(pos + 28, true);
+    var extraLen = view.getUint16(pos + 30, true);
+    var commentLen = view.getUint16(pos + 32, true);
+    var localOff = view.getUint32(pos + 42, true);
+    var name = dec.decode(bytes.slice(pos + 46, pos + 46 + nameLen));
+    items.push({ name: name, method: method, compSize: compSize, localOff: localOff });
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  function extract(item) {
+    var lNameLen = view.getUint16(item.localOff + 26, true);
+    var lExtraLen = view.getUint16(item.localOff + 28, true);
+    var start = item.localOff + 30 + lNameLen + lExtraLen;
+    var data = bytes.slice(start, start + item.compSize);
+    if (item.method === 0) return Promise.resolve(data);
+    if (item.method === 8 && typeof DecompressionStream !== "undefined") {
+      var stream = new Blob([data]).stream()
+        .pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Response(stream).arrayBuffer()
+        .then(function (buf) { return new Uint8Array(buf); });
+    }
+    return Promise.reject(new Error("Método de compressão não suportado em " + item.name));
+  }
+  var results = {};
+  var chain = Promise.resolve();
+  items.filter(function (it) { return !it.name.endsWith("/"); }).forEach(function (item) {
+    chain = chain.then(function () {
+      return extract(item).then(function (data) { results[item.name] = data; });
+    });
+  });
+  return chain.then(function () { return results; });
+}
+
+/* ---------------- geração do projeto Android ---------------- */
+function xmlEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function androidProjectEntries(p) {
+  var enc = new TextEncoder();
+  var entries = [];
+  function add(name, text) { entries.push({ name: name, data: enc.encode(text) }); }
+  var slug = slugify(p.name);
+  var root = slug + "/";
+  var pkgPath = p.pkg.replace(/\./g, "/");
+  var perms = p.permissions.map(function (perm) {
+    return '    <uses-permission android:name="' + perm + '" />';
+  }).join("\n");
+  var orientation = p.orientation === "unspecified" ? "" :
+    '\n            android:screenOrientation="' + p.orientation + '"';
+
+  add(root + "settings.gradle",
+    "pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\n" +
+    "dependencyResolutionManagement {\n    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n" +
+    "    repositories {\n        google()\n        mavenCentral()\n    }\n}\n" +
+    "rootProject.name = \"" + p.name.replace(/"/g, "") + "\"\ninclude ':app'\n");
+  add(root + "build.gradle",
+    "plugins {\n    id 'com.android.application' version '8.5.2' apply false\n}\n");
+  add(root + "gradle.properties",
+    "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\n");
+  add(root + "app/build.gradle",
+    "plugins {\n    id 'com.android.application'\n}\n\nandroid {\n" +
+    "    namespace '" + p.pkg + "'\n    compileSdk 34\n\n    defaultConfig {\n" +
+    "        applicationId \"" + p.pkg + "\"\n        minSdk 24\n        targetSdk 34\n" +
+    "        versionCode " + (parseInt(p.versionCode, 10) || 1) + "\n" +
+    "        versionName \"" + String(p.versionName).replace(/"/g, "") + "\"\n    }\n\n" +
+    "    buildTypes {\n        release {\n            minifyEnabled false\n        }\n    }\n" +
+    "    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n" +
+    "        targetCompatibility JavaVersion.VERSION_17\n    }\n}\n");
+  add(root + "app/src/main/AndroidManifest.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+    (perms ? perms + "\n" : "") +
+    '    <application\n        android:label="@string/app_name"\n' +
+    '        android:icon="@mipmap/ic_launcher"\n' +
+    '        android:theme="@style/Theme.App"\n' +
+    '        android:usesCleartextTraffic="true"\n' +
+    '        android:allowBackup="true">\n' +
+    '        <activity\n            android:name=".MainActivity"\n' +
+    '            android:exported="true"' + orientation + '>\n' +
+    '            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n' +
+    '                <category android:name="android.intent.category.LAUNCHER" />\n' +
+    "            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n");
+  add(root + "app/src/main/java/" + pkgPath + "/MainActivity.java",
+    "package " + p.pkg + ";\n\n" +
+    "import android.annotation.SuppressLint;\nimport android.app.Activity;\n" +
+    "import android.os.Bundle;\nimport android.webkit.WebChromeClient;\n" +
+    "import android.webkit.WebSettings;\nimport android.webkit.WebView;\n" +
+    "import android.webkit.WebViewClient;\n\n" +
+    "public class MainActivity extends Activity {\n    private WebView webView;\n\n" +
+    "    @SuppressLint(\"SetJavaScriptEnabled\")\n    @Override\n" +
+    "    protected void onCreate(Bundle savedInstanceState) {\n" +
+    "        super.onCreate(savedInstanceState);\n" +
+    "        webView = new WebView(this);\n" +
+    "        WebSettings settings = webView.getSettings();\n" +
+    "        settings.setJavaScriptEnabled(true);\n" +
+    "        settings.setDomStorageEnabled(true);\n" +
+    "        settings.setAllowFileAccess(true);\n" +
+    "        settings.setMediaPlaybackRequiresUserGesture(false);\n" +
+    "        webView.setWebViewClient(new WebViewClient());\n" +
+    "        webView.setWebChromeClient(new WebChromeClient());\n" +
+    "        setContentView(webView);\n" +
+    "        webView.loadUrl(\"file:///android_asset/www/index.html\");\n    }\n\n" +
+    "    @Override\n    public void onBackPressed() {\n" +
+    "        if (webView != null && webView.canGoBack()) {\n            webView.goBack();\n" +
+    "        } else {\n            super.onBackPressed();\n        }\n    }\n}\n");
+  add(root + "app/src/main/res/values/strings.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">' +
+    xmlEsc(p.name) + "</string>\n</resources>\n");
+  add(root + "app/src/main/res/values/colors.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' +
+    '    <color name="ic_launcher_background">' + p.iconColor + "</color>\n" +
+    '    <color name="splash">' + p.splash + "</color>\n</resources>\n");
+  add(root + "app/src/main/res/values/themes.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' +
+    '    <style name="Theme.App" parent="android:Theme.Material.Light.NoActionBar">\n' +
+    '        <item name="android:statusBarColor">@color/splash</item>\n' +
+    '        <item name="android:navigationBarColor">@color/splash</item>\n' +
+    '        <item name="android:windowBackground">@color/splash</item>\n' +
+    "    </style>\n</resources>\n");
+  var iconSvgLetter = xmlEsc(p.iconLetter || "E");
+  add(root + "app/src/main/res/drawable/ic_launcher_foreground.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n' +
+    '    android:width="108dp" android:height="108dp"\n' +
+    '    android:viewportWidth="108" android:viewportHeight="108">\n' +
+    '    <path android:fillColor="#FFFFFF"\n' +
+    '        android:pathData="M30,30 h48 v10 h-34 v9 h28 v10 h-28 v9 h34 v10 h-48 z" />\n' +
+    "</vector>\n<!-- Letra do ícone escolhida no app: " + iconSvgLetter + " -->\n");
+  ["mipmap-anydpi-v26/ic_launcher.xml", "mipmap-anydpi-v26/ic_launcher_round.xml"].forEach(function (f) {
+    add(root + "app/src/main/res/" + f,
+      '<?xml version="1.0" encoding="utf-8"?>\n' +
+      '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+      '    <background android:drawable="@color/ic_launcher_background" />\n' +
+      '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n</adaptive-icon>\n');
+  });
+  Object.keys(p.files).sort().forEach(function (name) {
+    add(root + "app/src/main/assets/www/" + name, p.files[name]);
+  });
+  add(root + "build-termux.sh", buildTermuxScript(p, slug));
+  add(root + "README-TERMUX.md", readmeTermux(p, slug));
+  add(root + "edit-premium-projeto.json", JSON.stringify({
+    app: "Edit Premium APK", name: p.name, pkg: p.pkg,
+    versionName: p.versionName, versionCode: p.versionCode,
+    iconLetter: p.iconLetter, iconColor: p.iconColor, splash: p.splash,
+    orientation: p.orientation, permissions: p.permissions
+  }, null, 2));
+  return entries;
+}
+function buildTermuxScript(p, slug) {
+  return "#!/data/data/com.termux/files/usr/bin/bash\n" +
+  "# Edit Premium APK — compila o projeto \"" + p.name + "\" no Termux\n" +
+  "set -e\ncd \"$(dirname \"$0\")\"\n\n" +
+  "echo \"== Edit Premium APK: compilando " + p.name + " ==\"\n\n" +
+  "if ! command -v java >/dev/null 2>&1; then\n" +
+  "  echo \"Java não encontrado. Instalando openjdk-17...\"\n" +
+  "  pkg install -y openjdk-17\nfi\n" +
+  "export JAVA_HOME=\"${JAVA_HOME:-$PREFIX/lib/jvm/java-17-openjdk}\"\n\n" +
+  "if [ -z \"$ANDROID_HOME\" ] && [ -d \"$HOME/android-sdk\" ]; then\n" +
+  "  export ANDROID_HOME=\"$HOME/android-sdk\"\nfi\n" +
+  "if [ -z \"$ANDROID_HOME\" ]; then\n" +
+  "  echo \"\"\n  echo \"ERRO: Android SDK não encontrado (ANDROID_HOME vazio).\"\n" +
+  "  echo \"Siga a seção 'Instalar o Android SDK no Termux' do README-TERMUX.md\"\n" +
+  "  echo \"e rode este script de novo.\"\n  exit 1\nfi\n" +
+  "echo \"sdk.dir=$ANDROID_HOME\" > local.properties\n\n" +
+  "if [ -x \"./gradlew\" ]; then\n  ./gradlew assembleDebug\n" +
+  "elif command -v gradle >/dev/null 2>&1; then\n  gradle assembleDebug\n" +
+  "else\n  echo \"Gradle não encontrado. Instalando...\"\n  pkg install -y gradle\n  gradle assembleDebug\nfi\n\n" +
+  "APK=\"app/build/outputs/apk/debug/app-debug.apk\"\n" +
+  "if [ -f \"$APK\" ]; then\n" +
+  "  cp \"$APK\" \"$HOME/storage/downloads/" + slug + "-debug.apk\" 2>/dev/null || cp \"$APK\" \"./" + slug + "-debug.apk\"\n" +
+  "  echo \"\"\n  echo \"APK gerado: $APK\"\n" +
+  "  echo \"Cópia salva em Download como " + slug + "-debug.apk\"\n" +
+  "  echo \"Para instalar agora: termux-open \\\"$APK\\\"\"\n" +
+  "else\n  echo \"ERRO: o Gradle terminou sem gerar o APK. Veja o log acima.\"\n  exit 1\nfi\n";
+}
+function readmeTermux(p, slug) {
+  return "# " + p.name + " — compilar no Termux\n\n" +
+  "Projeto gerado pelo **Edit Premium APK** (grátis, sem mensalidade, sem IA).\n\n" +
+  "- Pacote: `" + p.pkg + "`\n- Versão: " + p.versionName + " (" + p.versionCode + ")\n\n" +
+  "## Passo a passo\n\n" +
+  "1. Instale o Termux pelo F-Droid (a versão da Play Store está abandonada).\n" +
+  "2. No Termux, libere o armazenamento e atualize:\n\n" +
+  "   ```bash\n   termux-setup-storage\n   pkg update && pkg upgrade -y\n   ```\n\n" +
+  "3. Instale as ferramentas:\n\n" +
+  "   ```bash\n   pkg install -y openjdk-17 gradle unzip zip micro\n   ```\n\n" +
+  "4. Descompacte este projeto e entre na pasta:\n\n" +
+  "   ```bash\n   mkdir -p ~/edit-premium/projects\n" +
+  "   unzip -o ~/storage/downloads/" + slug + ".zip -d ~/edit-premium/projects/\n" +
+  "   cd ~/edit-premium/projects/" + slug + "\n   ```\n\n" +
+  "5. Compile e instale:\n\n" +
+  "   ```bash\n   bash build-termux.sh\n" +
+  "   termux-open app/build/outputs/apk/debug/app-debug.apk\n   ```\n\n" +
+  "## Instalar o Android SDK no Termux\n\n" +
+  "O Gradle precisa do Android SDK (platform 34 + build-tools). O caminho mais\n" +
+  "confiável hoje é baixar as *command-line tools* oficiais do Android no\n" +
+  "site developer.android.com, descompactar em `~/android-sdk/cmdline-tools/latest`\n" +
+  "e rodar:\n\n" +
+  "```bash\nexport ANDROID_HOME=$HOME/android-sdk\n" +
+  "yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses\n" +
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \"platforms;android-34\" \"build-tools;34.0.0\" \"platform-tools\"\n```\n\n" +
+  "Alternativa sem Termux: abra esta pasta no **Android Studio** no computador\n" +
+  "e use *Build > Build APK(s)* — o projeto é um Gradle padrão.\n\n" +
+  "## Editar o app\n\n" +
+  "Os arquivos do app ficam em `app/src/main/assets/www/` (`index.html`,\n" +
+  "`style.css`, `script.js`). Edite com `micro app/src/main/assets/www/index.html`,\n" +
+  "recompile com `bash build-termux.sh` e reinstale.\n\n" +
+  "Para voltar ao Edit Premium APK: recompacte a pasta e importe o ZIP na\n" +
+  "aba **Termux → Sincronizar de volta**.\n\n" +
+  "## Publicar (release assinado)\n\n" +
+  "O `assembleDebug` gera APK de teste. Para publicar, crie uma chave com\n" +
+  "`keytool`, configure `signingConfigs` no `app/build.gradle` e rode\n" +
+  "`gradle assembleRelease`. Guarde a chave: sem ela não dá para atualizar o app na loja.\n";
+}
+function renderZipContents() {
+  var p = current(); if (!p) return;
+  var names = androidProjectEntries(p).map(function (e) { return e.name; });
+  $("zip-contents").innerHTML = names.map(esc).join("<br>");
+}
+$("btn-export-zip").addEventListener("click", function () {
+  var p = current();
+  if (!validateConfig()) { showView("configurar"); toast("Corrija a configuração antes de exportar."); return; }
+  downloadBlob(makeZip(androidProjectEntries(p)), slugify(p.name) + ".zip");
+  toast("ZIP do projeto baixado.");
+});
+$("btn-export-json").addEventListener("click", function () {
+  var p = current();
+  downloadBlob(new Blob([JSON.stringify(p, null, 2)], { type: "application/json" }),
+    slugify(p.name) + "-backup.json");
+  toast("Backup baixado.");
+});
+
+/* ---------------- baixar o próprio HTML ---------------- */
+function downloadSelfHtml() {
+  var clone = document.documentElement.cloneNode(true);
+  var frame = clone.querySelector("#preview-frame");
+  if (frame) frame.removeAttribute("srcdoc");
+  var toastEl = clone.querySelector("#toast");
+  if (toastEl) { toastEl.className = "toast"; toastEl.textContent = ""; }
+  var html = "<!doctype html>\n" + clone.outerHTML;
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "edit-premium-apk.html");
+  toast("HTML baixado — abra offline quando quiser.");
+}
+$("btn-download-html").addEventListener("click", downloadSelfHtml);
+$("btn-download-html-2").addEventListener("click", downloadSelfHtml);
+
+/* ---------------- importar ZIP / JSON ---------------- */
+function projectFromZipEntries(entries) {
+  var dec = new TextDecoder();
+  var names = Object.keys(entries);
+  var files = {};
+  var meta = null;
+  names.forEach(function (name) {
+    if (name.endsWith("edit-premium-projeto.json")) {
+      try { meta = JSON.parse(dec.decode(entries[name])); } catch (e) { /* ignora */ }
+    }
+  });
+  var www = names.filter(function (n) { return n.indexOf("assets/www/") >= 0; });
+  if (www.length) {
+    www.forEach(function (n) {
+      var rel = n.split("assets/www/")[1];
+      if (rel) files[rel] = dec.decode(entries[n]);
+    });
+  } else {
+    var web = names.filter(function (n) { return /\.(html?|css|js|json|md|txt|svg)$/i.test(n); });
+    var prefix = "";
+    if (web.length && web.every(function (n) { return n.indexOf("/") > 0; })) {
+      var first = web[0].split("/")[0] + "/";
+      if (web.every(function (n) { return n.indexOf(first) === 0; })) prefix = first;
+    }
+    web.forEach(function (n) { files[n.slice(prefix.length)] = dec.decode(entries[n]); });
+  }
+  if (!Object.keys(files).length) throw new Error("Não encontrei arquivos do app (assets/www ou HTML/CSS/JS) nesse ZIP.");
+  if (!files["index.html"]) {
+    var firstHtml = Object.keys(files).filter(function (f) { return /\.html?$/i.test(f); })[0];
+    if (firstHtml) { files["index.html"] = files[firstHtml]; }
+  }
+  var manifestName = names.filter(function (n) { return n.endsWith("AndroidManifest.xml"); })[0];
+  var perms = [];
+  if (manifestName) {
+    var manifest = dec.decode(entries[manifestName]);
+    var m, re = /uses-permission[^>]*android:name="([^"]+)"/g;
+    while ((m = re.exec(manifest))) perms.push(m[1]);
+  }
+  var gradleName = names.filter(function (n) { return n.endsWith("app/build.gradle"); })[0];
+  var gradle = gradleName ? dec.decode(entries[gradleName]) : "";
+  var pkgMatch = gradle.match(/applicationId\s+"([^"]+)"/);
+  var vnMatch = gradle.match(/versionName\s+"([^"]+)"/);
+  var vcMatch = gradle.match(/versionCode\s+(\d+)/);
+  var stringsName = names.filter(function (n) { return n.endsWith("res/values/strings.xml"); })[0];
+  var appName = null;
+  if (stringsName) {
+    var sm = dec.decode(entries[stringsName]).match(/<string name="app_name">([^<]+)<\/string>/);
+    if (sm) appName = sm[1];
+  }
+  var p = newProject((meta && meta.name) || appName || "Projeto Importado", files);
+  if (meta) {
+    if (meta.pkg) p.pkg = meta.pkg;
+    if (meta.versionName) p.versionName = meta.versionName;
+    if (meta.versionCode) p.versionCode = meta.versionCode;
+    if (meta.iconLetter) p.iconLetter = meta.iconLetter;
+    if (meta.iconColor) p.iconColor = meta.iconColor;
+    if (meta.splash) p.splash = meta.splash;
+    if (meta.orientation) p.orientation = meta.orientation;
+    if (Array.isArray(meta.permissions)) p.permissions = meta.permissions;
+  } else {
+    if (pkgMatch) p.pkg = pkgMatch[1];
+    if (vnMatch) p.versionName = vnMatch[1];
+    if (vcMatch) p.versionCode = parseInt(vcMatch[1], 10);
+    if (perms.length) p.permissions = perms;
+  }
+  return p;
+}
+function handleZipImport(file, mode, resultEl) {
+  if (!file) return;
+  file.arrayBuffer().then(readZip).then(function (entries) {
+    var imported = projectFromZipEntries(entries);
+    if (mode === "update-current") {
+      var p = current();
+      p.files = imported.files;
+      p.name = imported.name; p.pkg = imported.pkg;
+      p.versionName = imported.versionName; p.versionCode = imported.versionCode;
+      p.permissions = imported.permissions;
+      p.iconLetter = imported.iconLetter; p.iconColor = imported.iconColor;
+      p.splash = imported.splash; p.orientation = imported.orientation;
+      p.openFiles = ["index.html"]; p.activeFile = "index.html";
+      touch(); renderAll();
+      resultEl.innerHTML = '<div class="alert ok">Projeto atual atualizado com ' +
+        Object.keys(imported.files).length + " arquivos vindos do ZIP.</div>";
+      toast("Sincronização concluída.");
+    } else {
+      projects.unshift(imported); currentId = imported.id;
+      saveState(); renderAll();
+      resultEl.innerHTML = '<div class="alert ok">Projeto “' + esc(imported.name) +
+        '” importado com ' + Object.keys(imported.files).length + " arquivos.</div>";
+      toast("Projeto importado.");
+    }
+  }).catch(function (err) {
+    resultEl.innerHTML = '<div class="alert err">Não consegui importar: ' + esc(err.message) + "</div>";
+  });
+}
+$("import-zip").addEventListener("change", function (e) {
+  handleZipImport(e.target.files[0], "new", $("import-result"));
+  e.target.value = "";
+});
+$("import-termux-zip").addEventListener("change", function (e) {
+  handleZipImport(e.target.files[0], "update-current", $("termux-import-result"));
+  e.target.value = "";
+});
+$("import-json").addEventListener("change", function (e) {
+  var file = e.target.files[0]; if (!file) return;
+  file.text().then(function (text) {
+    var data = JSON.parse(text);
+    if (!data || typeof data !== "object" || !data.files)
+      throw new Error("Esse JSON não é um backup do Edit Premium APK.");
+    var p = newProject(data.name || "Projeto Restaurado", data.files);
+    ["pkg", "versionName", "versionCode", "iconLetter", "iconColor",
+     "splash", "orientation", "permissions"].forEach(function (k) {
+      if (data[k] != null) p[k] = data[k];
+    });
+    projects.unshift(p); currentId = p.id; saveState(); renderAll();
+    $("import-result").innerHTML = '<div class="alert ok">Backup restaurado como projeto “' +
+      esc(p.name) + '”.</div>';
+    toast("Backup restaurado.");
+  }).catch(function (err) {
+    $("import-result").innerHTML = '<div class="alert err">Não consegui importar: ' +
+      esc(err.message) + "</div>";
+  });
+  e.target.value = "";
+});
+</script>
+<script>
+"use strict";
+/* ---------------- Termux ---------------- */
+function loadChecklist() {
+  try { return JSON.parse(localStorage.getItem(LS_CHECK) || "{}"); }
+  catch (e) { return {}; }
+}
+function renderChecklist() {
+  var state = loadChecklist();
+  $("termux-checklist").innerHTML = CHECKLIST.map(function (item) {
+    var on = !!state[item.id];
+    return '<label class="check' + (on ? " done" : "") + '">' +
+      '<input type="checkbox" data-check="' + item.id + '"' + (on ? " checked" : "") + ">" +
+      "<span><b>" + esc(item.label) + "</b><small>" + esc(item.desc) + "</small></span></label>";
+  }).join("");
+}
+$("termux-checklist").addEventListener("change", function (e) {
+  var input = e.target.closest("input[data-check]"); if (!input) return;
+  var state = loadChecklist();
+  state[input.dataset.check] = input.checked;
+  try { localStorage.setItem(LS_CHECK, JSON.stringify(state)); } catch (err) {}
+  input.closest(".check").classList.toggle("done", input.checked);
+});
+function termuxCommands(p) {
+  var slug = slugify(p.name);
+  var dir = "~/edit-premium/projects/" + slug;
+  return [
+    { title: "1. Preparar o ambiente (uma vez só)",
+      desc: "Atualiza o Termux e instala Java, Gradle e ferramentas.",
+      cmd: "termux-setup-storage\npkg update && pkg upgrade -y\npkg install -y openjdk-17 gradle unzip zip micro nano" },
+    { title: "2. Sincronizar o projeto para o Termux",
+      desc: "Descompacta o ZIP exportado (aba Exportar) na pasta de projetos.",
+      cmd: "mkdir -p ~/edit-premium/projects\nunzip -o ~/storage/downloads/" + slug + ".zip -d ~/edit-premium/projects/\ncd " + dir },
+    { title: "3. Editar no Termux (tipo AndroidIDE)",
+      desc: "Abre o index.html no editor micro. Ctrl+S salva, Ctrl+Q sai.",
+      cmd: "cd " + dir + "\nmicro app/src/main/assets/www/index.html" },
+    { title: "4. Compilar o APK",
+      desc: "Roda o script que já veio dentro do ZIP.",
+      cmd: "cd " + dir + "\nbash build-termux.sh" },
+    { title: "5. Instalar o APK gerado",
+      desc: "Abre o instalador do Android com o APK de depuração.",
+      cmd: "termux-open " + dir + "/app/build/outputs/apk/debug/app-debug.apk" },
+    { title: "6. Ver o log de erro detalhado",
+      desc: "Se a compilação falhar, rode assim e cole a saída no analisador abaixo.",
+      cmd: "cd " + dir + "\nbash build-termux.sh 2>&1 | tee ~/edit-premium/ultimo-log.txt" },
+    { title: "7. Recompactar para sincronizar de volta",
+      desc: "Gera o ZIP atualizado em Download para importar aqui no app.",
+      cmd: "cd ~/edit-premium/projects\nzip -r ~/storage/downloads/" + slug + ".zip " + slug + " -x \"*/build/*\" \"*/.gradle/*\"" },
+    { title: "8. Ativar allow-external-apps (opcional)",
+      desc: "Permite que outros apps chamem o Termux. Reinicie o Termux depois.",
+      cmd: "mkdir -p ~/.termux\necho 'allow-external-apps = true' >> ~/.termux/termux.properties\ntermux-reload-settings" }
+  ];
+}
+function renderTermux() {
+  var p = current(); if (!p) return;
+  $("termux-proj-name").textContent = p.name;
+  renderChecklist();
+  $("termux-commands").innerHTML = termuxCommands(p).map(function (c, i) {
+    return '<div class="cmdbox"><div class="cmdhead"><b>' + esc(c.title) + "</b>" +
+      '<button class="btn small" type="button" data-copy="' + i + '">Copiar comando</button></div>' +
+      "<p>" + esc(c.desc) + '</p><pre class="cmd">' + esc(c.cmd) + "</pre></div>";
+  }).join("");
+}
+$("termux-commands").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-copy]"); if (!b) return;
+  var cmd = termuxCommands(current())[parseInt(b.dataset.copy, 10)];
+  if (cmd) copyText(cmd.cmd, "Comando copiado — cole no Termux.");
+});
+$("btn-open-termux").addEventListener("click", function () {
+  var fallback = $("termux-fallback");
+  fallback.innerHTML = "";
+  var wentAway = false;
+  function onHide() { if (document.hidden) wentAway = true; }
+  document.addEventListener("visibilitychange", onHide);
+  var link = document.createElement("a");
+  link.href = "intent://open#Intent;scheme=termux;package=com.termux;end";
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () {
+    document.removeEventListener("visibilitychange", onHide);
+    if (!wentAway && !document.hidden) {
+      fallback.innerHTML = '<div class="alert">O Termux não abriu automaticamente. ' +
+        "Confira se ele está instalado (versão do F-Droid) ou abra o Termux manualmente " +
+        "pela tela inicial — o restante do fluxo funciona igual.</div>";
+    } else {
+      toast("Termux aberto.");
+    }
+  }, 1600);
+});
+
+/* ---------------- análise de log ---------------- */
+var LOG_RULES = [
+  { re: /SDK location not found|ANDROID_HOME|android\.sdk|Failed to install.*platform/i,
+    title: "Android SDK não encontrado",
+    fix: "O Gradle não achou o SDK. Instale as command-line tools em ~/android-sdk (passo a passo no README-TERMUX.md dentro do ZIP), rode export ANDROID_HOME=$HOME/android-sdk e compile de novo." },
+  { re: /java: command not found|JAVA_HOME|Unable to locate a Java Runtime|Unsupported class file major version/i,
+    title: "Java ausente ou versão errada",
+    fix: "Instale o Java 17: pkg install openjdk-17. Depois confira com java -version (precisa ser 17)." },
+  { re: /gradle: command not found|\.\/gradlew: No such file/i,
+    title: "Gradle não instalado",
+    fix: "Instale com pkg install gradle e rode bash build-termux.sh de novo." },
+  { re: /Permission denied/i,
+    title: "Permissão negada",
+    fix: "Rode termux-setup-storage e aceite a permissão. Para o script, use bash build-termux.sh (não precisa de chmod). Se for a pasta Download, confira se o ZIP foi baixado mesmo." },
+  { re: /No such file or directory.*\.zip|unzip:.*cannot find|End-of-central-directory/i,
+    title: "ZIP não encontrado ou incompleto",
+    fix: "Baixe o ZIP de novo na aba Exportar e confira o nome em ~/storage/downloads com ls ~/storage/downloads. O comando de sincronização usa esse nome exato." },
+  { re: /Could not resolve|Failed to resolve|Network is unreachable|Unknown host|Connection timed out/i,
+    title: "Sem internet para baixar dependências",
+    fix: "A primeira compilação baixa o plugin do Android e dependências. Conecte no Wi-Fi e rode de novo; depois disso o Gradle guarda cache." },
+  { re: /AAPT|error: resource|failed linking|attribute .* not found/i,
+    title: "Erro de recurso (AAPT)",
+    fix: "Algum XML de res/ está inválido — geralmente ícone, cor ou tema editado no Termux. Desfaça a última edição em app/src/main/res/ ou reexporte o ZIP aqui do app." },
+  { re: /Manifest merger failed|uses-sdk|minSdk|targetSdk/i,
+    title: "Conflito no AndroidManifest",
+    fix: "Confira as permissões e a orientação na aba Configurar e reexporte o ZIP. Se editou o manifesto no Termux, compare com o gerado." },
+  { re: /INSTALL_FAILED|INSTALL_PARSE_FAILED|Failure \[INSTALL/i,
+    title: "Falha ao instalar o APK",
+    fix: "Desinstale a versão anterior do app (assinatura diferente bloqueia a atualização) e instale de novo. Também libere “instalar apps desconhecidos” para o Termux/arquivos." },
+  { re: /OutOfMemoryError|GC overhead|Killed|daemon.*disappeared/i,
+    title: "Memória insuficiente durante a compilação",
+    fix: "Feche outros apps e tente de novo. Se repetir, edite gradle.properties e reduza para org.gradle.jvmargs=-Xmx1024m." },
+  { re: /BUILD SUCCESSFUL/i,
+    title: "Compilação deu certo! 🎉",
+    fix: "O APK está em app/build/outputs/apk/debug/app-debug.apk. Instale com o comando 5 da lista acima." },
+  { re: /BUILD FAILED|FAILURE: Build failed/i,
+    title: "A compilação falhou (causa genérica)",
+    fix: "Procure no log a primeira linha com “What went wrong” ou “error:” — ela aponta o arquivo e o problema. Cole o log inteiro aqui se quiser uma análise mais precisa." }
+];
+$("btn-analyze-log").addEventListener("click", function () {
+  var log = $("log-input").value.trim();
+  var out = $("log-result");
+  if (!log) { out.innerHTML = '<div class="alert">Cole o log do Termux primeiro.</div>'; return; }
+  var hits = LOG_RULES.filter(function (r) { return r.re.test(log); });
+  if (!hits.length) {
+    out.innerHTML = '<div class="alert">Não reconheci um padrão conhecido nesse log. ' +
+      "Procure a primeira linha com <code>error:</code> ou <code>What went wrong</code> — " +
+      "é ela que indica o arquivo e a causa. Rodar com o comando 6 (log detalhado) ajuda.</div>";
+    return;
+  }
+  out.innerHTML = hits.map(function (h) {
+    var ok = /BUILD SUCCESSFUL/i.test(h.title) || h.title.indexOf("certo") >= 0;
+    return '<div class="alert ' + (ok ? "ok" : "err") + '"><b>' + esc(h.title) +
+      "</b><br>" + esc(h.fix) + "</div>";
+  }).join("");
+});
+
+/* ---------------- diálogos na página (sem alert/confirm/prompt) ---------------- */
+function pageDialog(options) {
+  return new Promise(function (resolve) {
+    var overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;" +
+      "display:flex;align-items:center;justify-content:center;padding:18px";
+    var box = document.createElement("div");
+    box.style.cssText = "background:var(--panel);border:1px solid var(--line);border-radius:16px;" +
+      "padding:20px;max-width:420px;width:100%";
+    var msg = document.createElement("p");
+    msg.style.cssText = "margin:0 0 14px;line-height:1.55;color:var(--text)";
+    msg.textContent = options.message;
+    box.appendChild(msg);
+    var input = null;
+    if (options.input) {
+      input = document.createElement("input");
+      input.type = "text"; input.value = options.inputValue || "";
+      input.style.cssText = "width:100%;background:var(--code);border:1px solid var(--line);" +
+        "border-radius:10px;padding:10px 12px;margin-bottom:14px;min-height:44px";
+      box.appendChild(input);
+    }
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap";
+    var cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "btn"; cancel.textContent = "Cancelar";
+    var ok = document.createElement("button");
+    ok.type = "button"; ok.className = "btn primary";
+    ok.textContent = options.okLabel || "Confirmar";
+    row.appendChild(cancel); row.appendChild(ok);
+    box.appendChild(row);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    function close(value) { overlay.remove(); resolve(value); }
+    cancel.addEventListener("click", function () { close(null); });
+    ok.addEventListener("click", function () { close(input ? input.value : true); });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(null); });
+    if (input) {
+      input.focus(); input.select();
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") close(input.value);
+      });
+    } else ok.focus();
+  });
+}
+
+/* ---------------- inicialização ---------------- */
+function renderAll() {
+  renderProjects();
+  renderConfig();
+  renderIde();
+  renderTermux();
+  renderZipContents();
+}
+loadState();
+renderAll();
+</script>
+</body>
+</html>
